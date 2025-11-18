@@ -254,136 +254,237 @@ This implementation plan is designed to complete both Level 1 and Level 2 within
 #### Development Sessions (6-7 hours)
 
 **Bug Fix Strategy:**
-1. Create individual branch: `bug-l1-[bug-name]-[your-initials]`
+1. Create individual branch: `bug-l1-[bug-name]-[your-name]`
 2. Reproduce bug locally
 3. Identify root cause (minimum code change approach)
 4. Implement fix
 5. Test thoroughly
 6. Commit with clear message: `fix: [bug description]`
-7. Push and create PR for review
+7. Push and create PR to `dev` branch
 
-**Task Allocation for L1 Bugs:**
+---
 
-**Frontend Lead (Member 2) + Developer 4:**
-- [ ] Bug: KB (Knowledge Base) search failures
-- [ ] Bug: Category dropdown not populating correctly
-- [ ] Bug: Ticket status update UI glitches
-- [ ] Bug: Theme switching issues
-- [ ] Bug: Form validation errors not displaying
+### **🎯 INDEPENDENT TASK ALLOCATION (Minimal Conflicts)**
 
-**Backend Lead (Member 3) + Developer 5:**
-- [ ] Bug: Authentication token expiration issues
-- [ ] Bug: Ticket creation API errors
-- [ ] Bug: Comment posting failures
-- [ ] Bug: Category/subcategory relationship bugs
-- [ ] Bug: User role permission issues
+Each member owns specific tasks with dedicated files to avoid merge conflicts:
 
-**Team Lead (Member 1):**
-- [ ] Review and test all bug fixes
-- [ ] Verify no regressions introduced
-- [ ] Coordinate merge order
-- [ ] Document bugs and fixes in project wiki
+---
+
+#### **Member 1: Team Lead (Backend Auth & Assignment)**
+
+**Branch:** `bug-l1-auth-token-member1`
+
+**Tasks:**
+- [ ] 🐛 **Bug L1-1:** Authentication token expiration issues
+  - **Files:** `backend/src/utils/security.py`, `backend/src/api/v1/routes/auth.py`
+  - **Issue:** Users randomly logged out, token refresh not working
+  - **Priority:** Critical
+  
+- [ ] ✨ **Enhancement L1-1:** Ticket Assignment Workflow (Part 1 - Backend)
+  - **Files:** `backend/src/api/v1/routes/tickets.py`, `backend/src/services/ticket_service.py`
+  - **Tasks:** Add assignment endpoint, validation, assignment history
+  - **Priority:** Medium
+
+**Why No Conflicts:** Auth system is isolated; ticket_service work done first (Day 2 morning) before Member 5
+
+**Merge Order:** #4 (after Member 2, 4, 3)
+
+---
+
+#### **Member 2: Frontend Lead (UI Components & Dashboard)**
+
+**Branch:** `bug-l1-ui-components-member2`
+
+**Tasks:**
+- [ ] 🐛 **Bug L1-2:** Ticket status update UI glitches
+  - **Files:** `frontend/src/app/features/tickets/components/TicketStatusDropdown.tsx`
+  - **Issue:** Status dropdown doesn't update visually after selection
+  - **Priority:** Medium
+  
+- [ ] 🐛 **Bug L1-3:** Category dropdown not populating
+  - **Files:** `frontend/src/app/features/tickets/components/CategoryDropdown.tsx`
+  - **Issue:** Category dropdown empty on ticket creation form
+  - **Priority:** High
+
+- [ ] ✨ **Enhancement L1-2:** User Dashboard Improvements
+  - **Files:** `frontend/src/app/dashboard/page.tsx`, `frontend/src/app/dashboard/components/`
+  - **Tasks:** Statistics widgets, recent activity feed, quick action buttons
+  - **Priority:** Low
+
+**Why No Conflicts:** All frontend UI components, completely separate files
+
+**Merge Order:** #1 (First - no dependencies)
+
+---
+
+#### **Member 3: Backend Lead (Comments & AI Features)**
+
+**Branch:** `bug-l1-comments-ai-member3`
+
+**Tasks:**
+- [ ] 🐛 **Bug L1-4:** Comment posting failures
+  - **Files:** `backend/src/api/v1/routes/comments.py`, `backend/src/services/comment_service.py`, `backend/src/schemas/comment.py`
+  - **Issue:** Comments fail to post with vague error messages
+  - **Priority:** High
+
+- [ ] ✨ **Enhancement L1-3:** AI Ticket Summary Generation
+  - **Files:** `backend/src/langchain_app/chains/summary_chain.py`, `backend/src/services/ai_service.py`
+  - **Tasks:** Create summary generation chain, add API endpoint, error handling
+  - **Priority:** High
+
+- [ ] ✨ **Enhancement L1-4:** Enhanced Comment System (Backend)
+  - **Files:** `backend/src/api/v1/routes/comments.py` (edit/delete endpoints)
+  - **Tasks:** Edit endpoint, delete endpoint (soft delete), validation
+  - **Priority:** Medium
+
+**Why No Conflicts:** AI and comment services completely separate from other backend work
+
+**Merge Order:** #3 (after Member 2 and 4)
+
+---
+
+#### **Member 4: Full-Stack Developer (KB Search & Comment Frontend)**
+
+**Branch:** `bug-l1-kb-search-member4`
+
+**Tasks:**
+- [ ] 🐛 **Bug L1-5:** Knowledge Base search failures
+  - **Files:** 
+    - Frontend: `frontend/src/app/features/articles/components/ArticleSearch.tsx`
+    - Backend: `backend/src/services/article_service.py`
+  - **Issue:** KB search returns no results even when matching articles exist
+  - **Priority:** High
+
+- [ ] ✨ **Enhancement L1-5:** Knowledge Base Title Search
+  - **Files:** Same as above (builds on bug fix)
+  - **Tasks:** Add search input, implement backend search, display results
+  - **Priority:** Medium
+
+- [ ] ✨ **Enhancement L1-6:** Enhanced Comment System (Frontend)
+  - **Files:** `frontend/src/app/features/tickets/components/CommentEditor.tsx`
+  - **Tasks:** Rich text editor integration, edit mode UI, relative timestamps
+  - **Priority:** Medium
+
+**Why No Conflicts:** KB/articles area is isolated; comment frontend separate from Member 3's backend
+
+**Merge Order:** #2 (after Member 2, before Member 3)
+
+---
+
+#### **Member 5: Full-Stack Developer (Ticket Filtering)**
+
+**Branch:** `enhancement-l1-filtering-member5`
+
+**Tasks:**
+- [ ] ✨ **Enhancement L1-7:** Improved Ticket Filtering
+  - **Files:**
+    - Frontend: `frontend/src/app/features/tickets/components/TicketFilters.tsx`
+    - Backend: `backend/src/services/ticket_service.py` (query filtering logic)
+  - **Tasks:** Multi-select filters, filter state management, clear filters, backend query support
+  - **Priority:** Medium
+
+**Why Minimal Conflicts:** 
+- Frontend filtering component is NEW (no conflicts)
+- Backend ticket_service.py - work on this AFTER Member 1 finishes (Day 2 afternoon/Day 3)
+- OR: Do frontend first (Day 2), backend after Member 1 merges (Day 3)
+
+**Merge Order:** #5 (Last - depends on Member 1's ticket_service work being merged first)
+
+---
+
+### **🔄 Merge Sequence to Avoid Conflicts:**
+
+**Day 2 Evening / Day 3:**
+
+1. **Member 2** → `dev` (First - no dependencies)
+2. **Member 4** → `dev` (Independent KB/articles work)
+3. **Member 3** → `dev` (Independent comments/AI work)
+4. **Member 1** → `dev` (Includes ticket_service.py changes)
+5. **Member 5** → `dev` (Last - depends on Member 1's ticket_service)
 
 #### Code Review Session (1-2 hours - End of Day)
 - [ ] All members review each other's PRs
 - [ ] Team Lead approves and merges bug fixes
 - [ ] Update project tracking board
 
-**Primary Focus: Complete ALL Level 1 Bug Fixes + Start Key Enhancements**
+---
 
-**Day 2 Deliverables:**
-- ✅ All Level 1 bugs identified and fixed
-- ✅ Bug fixes tested and validated
-- ✅ PRs reviewed and merged
-- ✅ Start on AI Summary and KB Search enhancements
-- ✅ No regressions introduced
+### **📊 Day 2-3 Progress Tracking**
+
+**Each Member Works Independently:**
+- Create your branch from `base-version`
+- Work on YOUR assigned tasks only
+- Commit frequently with clear messages
+- Push to team repo regularly
+- Create PR when complete
+- Review others' PRs
+
+**Communication:**
+- Quick daily standup (15 mins) - share progress, blockers
+- Async updates in team chat
+- Ask for help if blocked - don't wait!
+
+**Day 2 Deliverables (Each Member):**
+- ✅ At least 1-2 tasks completed
+- ✅ Code committed and pushed
+- ✅ Self-tested (no obvious bugs)
 
 ---
 
-### **Day 3: Complete Level 1 Enhancements** (L1 Development Day 2)
+### **Day 3: Complete Level 1 & Integration** (L1 Finalization Day)
 
 #### Morning Standup (15 mins)
-- L1 Bug fix recap
-- Enhancement completion status
-- Focus on finishing ALL Level 1 work today
+- Each member shares: What's done, what's remaining, any blockers
+- Team Lead coordinates merge sequence
+- Set goal: ALL L1 work done by EOD
 
-#### Development Sessions (FULL DAY - 6-7 hours)
-**GOAL: Complete ALL remaining Level 1 enhancements**
+#### Morning/Afternoon Sessions (6-7 hours)
+**Each Member: Finish YOUR Assigned Tasks**
 
-**Enhancement Implementation Strategy:**
-1. Create branch: `enhancement-l1-[feature-name]-[initials]`
-2. Draft implementation plan (document before coding)
-3. Modify only necessary files
-4. Follow UI/UX guidelines
-5. Test end-to-end
-6. Document changes
-7. Commit: `feat: [enhancement description]`
+- [ ] Complete any remaining bugs/enhancements from Day 2
+- [ ] Self-test thoroughly (manual testing)
+- [ ] Write clear PR description
+- [ ] Push final commits
+- [ ] Mark PR as "Ready for Review"
 
-**Primary Enhancement Focus:**
+#### Afternoon: Code Review & Merging (2-3 hours)
 
-**Enhancement 1: AI Ticket Summary Generation**
-- **Owner:** Backend Lead (Member 3) + Developer 5
-- **Tasks:**
-  - [ ] Review LangChain integration in `src/langchain_app/`
-  - [ ] Create summary generation chain
-  - [ ] Add API endpoint for summary generation
-  - [ ] Implement error handling for AI failures
-  - [ ] Test with various ticket types
-  - [ ] Add rate limiting to prevent API abuse
+**All Members:**
+- [ ] Review each other's PRs (at least 2 PRs per person)
+- [ ] Check for code quality, test coverage, clear commits
+- [ ] Approve or request changes
 
-**Enhancement 2: Knowledge Base Title Search**
-- **Owner:** Frontend Lead (Member 2) + Backend Lead (Member 3)
-- **Tasks:**
-  - [ ] Backend: Add title search endpoint in article service
-  - [ ] Backend: Implement efficient search query (MongoDB text search)
-  - [ ] Frontend: Add search input component in KB page
-  - [ ] Frontend: Implement search results display
-  - [ ] Frontend: Add search result highlighting
-  - [ ] Test search with various queries
+**Team Lead: Sequential Merging**
+- [ ] Merge in sequence to avoid conflicts:
+  1. Member 2 (UI components)
+  2. Member 4 (KB search)
+  3. Member 3 (Comments/AI)
+  4. Member 1 (Auth/Assignment)
+  5. Member 5 (Filtering - last)
+- [ ] Resolve any small conflicts that arise
+- [ ] Test integration after each merge
 
-**Enhancement 3: Improved Ticket Filtering**
-- **Owner:** Developer 4 + Team Lead (Member 1)
-- **Tasks:**
-  - [ ] Frontend: Add multi-select filters (status, priority, category)
-  - [ ] Frontend: Implement filter state management
-  - [ ] Frontend: Add "Clear Filters" functionality
-  - [ ] Backend: Support query parameter combinations
-  - [ ] Test filter combinations
-  - [ ] Ensure responsive design
+#### End of Day 3: Validation (1-2 hours)
 
-#### Evening Review (1 hour)
-- [ ] Demo progress to team
-- [ ] Identify blockers for Day 4
-- [ ] Plan integration points
-
-**All Enhancements for Day 3:**
-
-**Frontend & Backend Teams (Parallel Work):**
-
-**Enhancement 1-3 (Completion if not done):**
-- [ ] AI Summary Generation (Backend + Frontend)
-- [ ] KB Title Search (Full-stack)
-- [ ] Ticket Filtering (Frontend focused)
-
-**Enhancement 4-6 (Complete Today):**
-- [ ] User Dashboard Improvements (Frontend heavy)
-- [ ] Enhanced Comment System (Backend heavy)
-- [ ] Ticket Assignment Workflow (Full-stack)
-
-#### End of Day 3 Testing (2 hours)
 **All Team Members:**
-- [ ] Integration testing of all Level 1 features
-- [ ] Cross-browser and responsive testing
-- [ ] User journey testing (regular user + agent)
-- [ ] Document any minor bugs for quick fixes
-- [ ] **Compare with `level-1-complete` branch**
+- [ ] Pull latest `dev` branch
+- [ ] Run full system: `docker-compose up --build`
+- [ ] Integration testing of all Level 1 features together
+- [ ] Test user journeys: Regular user + Agent workflows
+- [ ] Document any critical bugs found
+
+**Team Lead:**
+- [ ] Tag the dev branch: `git tag level-1-complete`
+- [ ] Compare with reference branch: `Revature/RevTickets level-1-complete`
+- [ ] Create comparison document (what matches, what differs)
 
 **Day 3 Deliverables:**
-- ✅ ALL Level 1 enhancements completed and tested
+- ✅ ALL Level 1 bugs fixed and merged to `dev`
+- ✅ ALL Level 1 enhancements completed and merged to `dev`
 - ✅ System works end-to-end for Level 1 scope
-- ✅ Code merged and reviewed
+- ✅ `level-1-complete` tag created
+- ✅ Validation against reference branch done
 - ✅ Ready to start Level 2 on Day 4
-- ✅ Brief retrospective on L1 approach
 
 ---
 
@@ -393,194 +494,291 @@ This implementation plan is designed to complete both Level 1 and Level 2 within
 
 ### **Day 4: Level 2 Advanced Bugs & Improvements** (L2 Development Day 1)
 
-**Base Branch:** Checkout `level-1-complete` (or merge Level 1 work)  
+**Base Branch:** `dev` (contains all Level 1 work)  
 **Approach:** Leverage Cursor IDE AI features (Composer, Chat, Inline suggestions)  
-**Branch Convention:** `bug-l2-[name]-[initials]` or `improvement-l2-[name]-[initials]`
+**Branch Convention:** `bug-l2-[name]-[member-name]` or `improvement-l2-[name]-[member-name]`
 
 #### Morning Standup & L2 Planning (30 mins)
-- [ ] Review Level 1 completion
-- [ ] Checkout `level-1-complete` or create L2 base branch
+- [ ] Celebrate Level 1 completion!
+- [ ] All members pull latest `dev` branch
 - [ ] Review Level 2 requirements documentation
-- [ ] Assign Level 2 tasks to team members
+- [ ] Confirm Level 2 task assignments (below)
 - [ ] Discuss AI assistance strategies in Cursor IDE
-
-#### Morning Session (3-4 hours): Level 2 Bug Fixes
-
-**Strategy: Use Cursor IDE AI Features**
-- Use **Cursor Chat** to analyze complex bugs
-- Use **"Explain Code"** to understand problematic sections
-- Use **"Fix with AI"** for suggested solutions
-- Validate all AI suggestions before implementing
-
-**Level 2 Bugs (Moderate Complexity):**
-
-**Bug L2-1: Race Condition in Async Ticket Updates**
-- **Owner:** Backend Lead (Member 3) + Developer 5
-- **Issue:** Concurrent ticket updates causing data inconsistency
-- **Tasks:**
-  - [ ] Use Cursor to analyze async patterns in ticket service
-  - [ ] Identify race condition locations
-  - [ ] Implement proper locking or optimistic concurrency
-  - [ ] Test with concurrent requests
-  - [ ] Add transaction handling where needed
-
-**Bug L2-2: Caching Mismatch Issues**
-- **Owner:** Full-Stack (Member 1) + Developer 4
-- **Issue:** Stale data showing after updates due to improper cache invalidation
-- **Tasks:**
-  - [ ] Use Cursor to trace cache usage patterns
-  - [ ] Identify cache invalidation points
-  - [ ] Implement proper cache refresh strategy
-  - [ ] Test cache behavior across different scenarios
-
-**Bug L2-3: Performance Bottleneck in Ticket Listing**
-- **Owner:** Backend Lead (Member 3) + Team Lead (Member 1)
-- **Issue:** Slow ticket list loading with large datasets
-- **Tasks:**
-  - [ ] Use Cursor to analyze database queries
-  - [ ] Implement pagination improvements
-  - [ ] Add database indexing
-  - [ ] Optimize N+1 query problems
-  - [ ] Benchmark before/after performance
-
-#### Afternoon Session (3-4 hours): Level 2 Improvements
-
-**Level 2 Improvements (Moderate Enhancements):**
-
-**Improvement L2-1: Optimized Database Queries**
-- **Owner:** Backend Lead (Member 3) + Developer 5
-- **Tasks:**
-  - [ ] Use Cursor AI to analyze slow queries
-  - [ ] Implement MongoDB aggregation pipelines
-  - [ ] Add proper indexing strategy
-  - [ ] Use projection to limit returned fields
-  - [ ] Test query performance improvements
-
-**Improvement L2-2: Advanced Error Handling & User Feedback**
-- **Owner:** Frontend Lead (Member 2) + Developer 4
-- **Tasks:**
-  - [ ] Implement global error boundary (React)
-  - [ ] Add toast notifications for user actions
-  - [ ] Improve error messages (user-friendly)
-  - [ ] Add retry logic for failed requests
-  - [ ] Implement graceful degradation
-
-**Improvement L2-3: Enhanced Search with Advanced Filters**
-- **Owner:** Full-Stack (Member 1) + Frontend Lead (Member 2)
-- **Tasks:**
-  - [ ] Add date range filtering
-  - [ ] Implement fuzzy search
-  - [ ] Add search history/suggestions
-  - [ ] Improve search performance
-  - [ ] Add search result sorting options
-
-#### End of Day Review (1 hour)
-- [ ] Demo Level 2 progress
-- [ ] Identify remaining L2 tasks for Day 5
-- [ ] Document challenges faced and AI assistance effectiveness
-- [ ] Plan Day 5 priorities
-
-**Day 4 Deliverables:**
-- ✅ All Level 2 critical bugs identified and fixed
-- ✅ At least 50% of Level 2 improvements completed
-- ✅ AI-assisted development approach documented
-- ✅ Performance improvements measurable
+  - Use **Cursor Chat** for complex analysis
+  - Use **"Explain Code"** for understanding
+  - Use **"Fix with AI"** for suggestions
+  - Always validate AI suggestions!
 
 ---
 
-### **Day 5: Complete Level 2 & Begin Final Integration** (L2 Development Day 2)
+### **🎯 LEVEL 2 INDEPENDENT TASK ALLOCATION**
+
+Each member owns specific L2 tasks with minimal file overlap:
+
+---
+
+#### **Member 1: Team Lead (Race Conditions & State Management)**
+
+**Branch:** `bug-l2-race-condition-member1`
+
+**Tasks:**
+- [ ] 🐛 **Bug L2-1:** Race Condition in Async Ticket Updates
+  - **Files:** `backend/src/services/ticket_service.py`, `backend/src/models/ticket.py`
+  - **Issue:** Concurrent ticket updates causing data inconsistency
+  - **Tasks:**
+    - Use Cursor to analyze async patterns
+    - Implement optimistic locking or transactions
+    - Test with concurrent requests (10+ simultaneous updates)
+    - Add proper error handling
+  - **Priority:** Critical
+
+- [ ] ✨ **Improvement L2-1:** Better State Management (Frontend)
+  - **Files:** `frontend/src/contexts/TicketContext.tsx`, `frontend/src/hooks/useTickets.ts`
+  - **Tasks:**
+    - Refactor complex state logic with AI suggestions
+    - Implement proper context structure
+    - Add state persistence where needed
+    - Optimize re-renders
+  - **Priority:** Medium
+
+**Why No Conflicts:** Backend concurrency is isolated; frontend state management in dedicated context files
+
+**Merge Order:** #3 or #4
+
+---
+
+#### **Member 2: Frontend Lead (Error Handling & UI Loading)**
+
+**Branch:** `improvement-l2-error-ui-member2`
+
+**Tasks:**
+- [ ] ✨ **Improvement L2-2:** Advanced Error Handling & User Feedback
+  - **Files:**
+    - `frontend/src/components/ErrorBoundary.tsx` (new)
+    - `frontend/src/lib/api/errorHandler.ts` (new)
+    - `frontend/src/components/Toast.tsx` (new)
+  - **Tasks:**
+    - Implement global error boundary (React)
+    - Add toast notifications for user actions
+    - Improve error messages (user-friendly)
+    - Add retry logic for failed requests
+  - **Priority:** High
+
+- [ ] ✨ **Improvement L2-3:** Improved UI Responsiveness & Loading States
+  - **Files:**
+    - `frontend/src/components/SkeletonLoader.tsx` (new)
+    - Various page components for loading states
+  - **Tasks:**
+    - Add skeleton loaders for all async operations
+    - Implement optimistic UI updates
+    - Add loading indicators for buttons
+    - Test on various screen sizes
+  - **Priority:** Medium
+
+**Why No Conflicts:** All NEW frontend components for error handling and loading
+
+**Merge Order:** #1 (First - no dependencies)
+
+---
+
+#### **Member 3: Backend Lead (Performance & Database Optimization)**
+
+**Branch:** `bug-l2-performance-member3`
+
+**Tasks:**
+- [ ] 🐛 **Bug L2-2:** Performance Bottleneck in Ticket Listing
+  - **Files:**
+    - `backend/src/services/ticket_service.py` (query optimization)
+    - `backend/src/models/ticket.py` (add indexes)
+  - **Issue:** Slow ticket list loading with large datasets (100+ tickets)
+  - **Tasks:**
+    - Use Cursor AI to analyze slow queries
+    - Implement pagination improvements
+    - Add MongoDB indexes
+    - Optimize N+1 query problems
+    - Benchmark: before/after performance
+  - **Priority:** Critical
+
+- [ ] ✨ **Improvement L2-4:** Optimized Database Queries
+  - **Files:** `backend/src/services/` (various service files)
+  - **Tasks:**
+    - Implement MongoDB aggregation pipelines
+    - Add proper indexing strategy
+    - Use projection to limit returned fields
+    - Document query optimizations
+  - **Priority:** High
+
+**Why No Conflicts:** Backend performance work isolated to service layer
+
+**Merge Order:** #5 (After Member 1 ticket_service changes)
+
+---
+
+#### **Member 4: Full-Stack (Caching & Advanced Search)**
+
+**Branch:** `bug-l2-caching-search-member4`
+
+**Tasks:**
+- [ ] 🐛 **Bug L2-3:** Caching Mismatch Issues
+  - **Files:**
+    - `frontend/src/lib/cache/cacheManager.ts` (new)
+    - React Query configurations
+  - **Issue:** Stale data showing after updates due to improper cache invalidation
+  - **Tasks:**
+    - Use Cursor to trace cache usage patterns
+    - Implement proper cache refresh strategy
+    - Test cache behavior across scenarios
+    - Add cache debugging tools
+  - **Priority:** High
+
+- [ ] ✨ **Improvement L2-5:** Enhanced Search with Advanced Filters
+  - **Files:**
+    - `frontend/src/app/features/articles/components/AdvancedSearch.tsx`
+    - `backend/src/services/article_service.py` (advanced queries)
+  - **Tasks:**
+    - Add date range filtering
+    - Implement fuzzy search (backend)
+    - Add search history/suggestions (frontend)
+    - Improve search performance
+  - **Priority:** Medium
+
+**Why No Conflicts:** Caching is NEW system; search builds on Member 4's L1 KB work
+
+**Merge Order:** #2 (after Member 2)
+
+---
+
+#### **Member 5: Backend-Heavy (Advanced AI Features)**
+
+**Branch:** `improvement-l2-ai-features-member5`
+
+**Tasks:**
+- [ ] ✨ **Improvement L2-6:** Advanced AI Features Integration
+  - **Files:**
+    - `backend/src/langchain_app/chains/category_recommendation.py` (new)
+    - `backend/src/langchain_app/chains/smart_reply.py` (new)
+    - `backend/src/services/ai_service.py` (enhance existing)
+  - **Tasks:**
+    - Enhance AI summary with more context
+    - Add AI-suggested category/priority recommendations
+    - Implement smart reply suggestions for agents
+    - Add AI-powered ticket routing logic
+    - Test AI features thoroughly
+  - **Priority:** Medium
+
+**Why No Conflicts:** AI features build on L1 AI work, no overlap with others
+
+**Merge Order:** #6 (Can work independently, merge anytime)
+
+---
+
+### **🔄 Merge Sequence (Day 4-5):**
+
+1. **Member 2** → `dev` (Error handling, UI loading - no dependencies)
+2. **Member 4** → `dev` (Caching, search - independent)
+3. **Member 1** → `dev` (Race conditions - ticket_service changes)
+4. **Member 3** → `dev` (Performance optimization - after Member 1)
+5. **Member 5** → `dev` (AI features - independent, anytime)
+
+---
+
+**Day 4 Deliverables (Each Member):**
+- ✅ At least 1 major L2 task completed
+- ✅ Code using AI assistance documented
+- ✅ Self-tested and pushed
+- ✅ PR created for review
+
+---
+
+### **Day 5: Complete Level 2 & Validation** (L2 Finalization Day)
 
 #### Morning Standup (15 mins)
-- Level 2 progress review
-- Remaining L2 tasks identification
-- Final integration planning
+- Each member shares L2 progress
+- Identify what's remaining to complete
+- Coordinate merge sequence
+- Set goal: ALL L2 work done by afternoon
 
-#### Morning Session (3-4 hours): Complete Remaining L2 Work
+#### Morning/Midday Sessions (4-5 hours)
+**Each Member: Finish YOUR Assigned L2 Tasks**
 
-**Remaining Level 2 Improvements:**
+- [ ] Complete any remaining L2 bugs/improvements from Day 4
+- [ ] Self-test thoroughly with Cursor AI assistance
+- [ ] Document how you used AI (what worked, what didn't)
+- [ ] Write clear PR descriptions
+- [ ] Push final commits
+- [ ] Mark PR as "Ready for Review"
 
-**Improvement L2-4: Improved UI Responsiveness & Loading States**
-- **Owner:** Frontend Lead (Member 2) + Developer 4
-- **Tasks:**
-  - [ ] Add skeleton loaders for all async operations
-  - [ ] Implement optimistic UI updates
-  - [ ] Add loading indicators for all buttons
-  - [ ] Improve mobile responsiveness
-  - [ ] Test on various screen sizes
-  - [ ] Use Cursor AI to identify UI performance issues
+#### Afternoon: Code Review & Merging (2-3 hours)
 
-**Improvement L2-5: Better State Management**
-- **Owner:** Frontend Lead (Member 2) + Team Lead (Member 1)
-- **Tasks:**
-  - [ ] Refactor complex state logic using AI suggestions
-  - [ ] Implement proper context structure
-  - [ ] Add state persistence where needed
-  - [ ] Optimize re-renders
-  - [ ] Document state management patterns
+**All Members:**
+- [ ] Review each other's L2 PRs (focus on AI-generated code quality)
+- [ ] Check for performance improvements, error handling
+- [ ] Approve or request changes
 
-**Improvement L2-6: Advanced AI Features Integration**
-- **Owner:** Backend Lead (Member 3) + Developer 5
-- **Tasks:**
-  - [ ] Enhance AI summary with more context
-  - [ ] Add AI-suggested category/priority recommendations
-  - [ ] Implement smart reply suggestions
-  - [ ] Add AI-powered ticket routing
-  - [ ] Test AI features thoroughly
+**Team Lead: Sequential Merging**
+- [ ] Merge L2 PRs in sequence:
+  1. Member 2 (Error handling, loading states)
+  2. Member 4 (Caching, advanced search)
+  3. Member 1 (Race conditions, state management)
+  4. Member 3 (Performance optimizations)
+  5. Member 5 (AI features)
+- [ ] Resolve any conflicts
+- [ ] Test after each merge
 
-#### Afternoon Session (3-4 hours): Level 2 Testing & Validation
+#### End of Day 5: Level 2 Validation & Testing (2-3 hours)
 
-**Comprehensive Level 2 Testing:**
+**All Team Members Together:**
 
-**All Team Members (Divided):**
+**Integration Testing:**
+- [ ] Pull latest `dev` branch
+- [ ] Run full system: `docker-compose up --build`
+- [ ] Test ALL features (L1 + L2) together
 
-**Test Suite 1: Performance Testing**
-- [ ] Test ticket listing with 1000+ tickets
-- [ ] Measure query response times
-- [ ] Test concurrent user scenarios
-- [ ] Verify caching improvements
-- [ ] Benchmark before/after L2 optimizations
+**Performance Testing:**
+- [ ] Test ticket listing with 100+ tickets
+- [ ] Measure page load times (document before/after)
+- [ ] Test concurrent user scenarios (5 users simultaneously)
+- [ ] Verify caching improvements work
+- [ ] Document performance gains
 
-**Test Suite 2: Advanced Feature Testing**
+**Comprehensive Feature Testing:**
 - [ ] Test all Level 2 bug fixes thoroughly
-- [ ] Test advanced error handling scenarios
+- [ ] Test advanced error handling (trigger errors intentionally)
 - [ ] Test improved search functionality
 - [ ] Test new AI features
-- [ ] Test UI responsiveness across devices
+- [ ] Test UI loading states and responsiveness
+- [ ] Cross-browser check (Chrome, Firefox, Edge)
 
-**Test Suite 3: Integration Testing**
-- [ ] End-to-end user journeys (L1 + L2 features)
-- [ ] Cross-browser compatibility (Chrome, Firefox, Edge, Safari)
-- [ ] Mobile device testing
-- [ ] API endpoint testing with Postman
-- [ ] Test edge cases and error scenarios
+**Team Lead: Validation & Tagging**
+- [ ] Tag the dev branch: `git tag level-2-complete`
+- [ ] Push tag: `git push myteam level-2-complete`
+- [ ] Compare with reference: `Revature/RevTickets level-2-complete`
+- [ ] Document comparison:
+  - What matches the reference?
+  - What differs and why?
+  - Any features we added beyond reference?
+  - Any features we didn't implement?
 
 **Bug Documentation:**
-- [ ] Document any issues found
-- [ ] Prioritize: Critical → Medium → Low
-- [ ] Create quick-fix plan for critical issues
+- [ ] Document any critical bugs found
+- [ ] Create list of minor issues (if any)
+- [ ] Plan quick fixes for Day 6 morning
 
-#### Level 2 Validation (1-2 hours)
-**Team Lead + Backend Lead:**
-- [ ] Compare implementation with `level-2-complete` branch
-- [ ] Identify any missing Level 2 features
-- [ ] Document differences and justify changes
-- [ ] Ensure all L2 objectives met
-- [ ] Create gap analysis if needed
-
-**Code Quality & Cleanup:**
-- [ ] Remove console.logs and debug code
-- [ ] Ensure consistent code formatting
-- [ ] Add comments for complex logic
-- [ ] Update inline documentation
-- [ ] Verify error handling coverage
+**Code Quality Check:**
+- [ ] Remove all console.logs, debug statements
+- [ ] Verify consistent code formatting
+- [ ] Check all error handling is in place
+- [ ] Verify AI-generated code is well-documented
 
 **Day 5 Deliverables:**
-- ✅ ALL Level 2 improvements completed
-- ✅ All Level 2 bugs fixed and validated
-- ✅ Performance improvements documented
-- ✅ Comparison with `level-2-complete` done
-- ✅ System ready for final integration
-- ✅ Known issues documented for Day 6
+- ✅ ALL Level 2 bugs fixed and merged
+- ✅ ALL Level 2 improvements completed and merged
+- ✅ System tested end-to-end (L1 + L2)
+- ✅ Performance benchmarks documented
+- ✅ `level-2-complete` tag created
+- ✅ Validation against reference branch done
+- ✅ AI assistance effectiveness documented
+- ✅ Ready for final integration on Day 6
 
 ---
 
@@ -727,6 +925,107 @@ This implementation plan is designed to complete both Level 1 and Level 2 within
 
 ---
 
+## 🌳 Git Workflow & Branching Strategy
+
+### **Recommended Branching Structure**
+
+To maximize parallel work and minimize merge conflicts:
+
+```
+base-version (starting point - from source repo)
+    ↓
+dev (team integration branch)
+    ↓
+├── bug-l1-[feature]-[member-name]     (individual work - L1)
+├── enhancement-l1-[feature]-[member-name]
+├── bug-l2-[feature]-[member-name]     (individual work - L2)
+└── improvement-l2-[feature]-[member-name]
+    ↓
+main (final delivery after Day 6)
+```
+
+### **Key Principles:**
+
+1. **Independent Work:** Each member owns specific bugs/enhancements with minimal file overlap
+2. **One Integration Branch:** All work merges to `dev` for continuous integration
+3. **Sequential Merging:** Merge in order to avoid the one potential conflict area
+4. **Validation Checkpoints:** Tag `dev` at end of L1 and L2 for comparison with reference branches
+
+### **Workflow Steps:**
+
+#### **Day 1: Setup**
+```bash
+# All members: Get the base code
+git clone https://github.com/Revature/RevTickets.git
+cd RevTickets
+git checkout base-version
+
+# Add your team repo as remote
+git remote add myteam https://github.com/fly2safa/RevTickets.git
+
+# Create and push dev branch
+git checkout -b dev
+git push myteam dev
+```
+
+#### **Day 2-3: Level 1 Development (Parallel Work)**
+```bash
+# Each member creates their own branch from base-version
+git checkout base-version
+git checkout -b bug-l1-[your-task]-[your-name]
+
+# Work independently on your assigned tasks
+# Commit frequently with clear messages
+git add [your-files-only]
+git commit -m "fix: [description]"
+
+# Push to team repo
+git push myteam bug-l1-[your-task]-[your-name]
+
+# Create Pull Request to dev branch
+# Team Lead reviews and merges
+```
+
+#### **End of Day 3: Level 1 Integration**
+```bash
+# Team Lead: Merge all L1 PRs to dev in sequence
+# Tag for validation
+git tag level-1-complete
+git push myteam level-1-complete
+
+# Compare with reference: Revature/RevTickets level-1-complete branch
+```
+
+#### **Day 4-5: Level 2 Development (Parallel Work)**
+```bash
+# Each member branches from dev (which has all L1 work)
+git checkout dev
+git pull myteam dev
+git checkout -b bug-l2-[your-task]-[your-name]
+
+# Work independently, commit, push, create PR to dev
+```
+
+#### **End of Day 5: Level 2 Integration**
+```bash
+# Team Lead: Merge all L2 PRs to dev
+# Tag for validation  
+git tag level-2-complete
+git push myteam level-2-complete
+
+# Compare with reference: Revature/RevTickets level-2-complete branch
+```
+
+#### **Day 6: Final Delivery**
+```bash
+# After all testing and documentation
+git checkout main
+git merge dev
+git push myteam main
+```
+
+---
+
 ## 🔧 Technical Setup Guide
 
 ### Initial Setup (Day 1 - All Members)
@@ -776,98 +1075,63 @@ git checkout base-version
 
 ---
 
-## 🌳 Git Workflow & Branching Strategy
-
-### Branch Naming Convention
-
-**For Bugs:**
-```
-bug-l1-[short-description]-[initials]
-Example: bug-l1-kb-search-fix-js
-```
-
-**For Enhancements:**
-```
-enhancement-l1-[feature-name]-[initials]
-Example: enhancement-l1-ai-summary-ab
-```
-
-**For Integration:**
-```
-feature-l1-team-integration
-```
-
-### Workflow Steps
-
-#### 1. Create Feature Branch
-```bash
-# From base-version
-git checkout base-version
-git pull origin base-version
-
-# Create your feature branch
-git checkout -b bug-l1-your-feature-name-initials
-```
-
-#### 2. Make Changes
-```bash
-# Make your code changes
-# Test thoroughly
-
-# Stage changes
-git add [specific-files]  # Don't use git add .
-
-# Commit with clear message
-git commit -m "fix: resolve KB search returning no results"
-```
-
-#### 3. Push and Create PR
-```bash
-# Push to remote
-git push origin bug-l1-your-feature-name-initials
-
-# Create Pull Request on GitHub
-# Add description, screenshots, testing notes
-```
-
-#### 4. Code Review
-- At least one team member reviews
-- Team Lead does final approval
-- Address review comments
-
-#### 5. Merge
-```bash
-# Team Lead merges after approval
-# Delete branch after merge
-```
+## 📝 Commit Message Guidelines
 
 ### Commit Message Format
+
+Use clear, conventional commit messages:
 
 **Bug Fixes:**
 ```
 fix: [clear description of what was fixed]
 
-Example:
+Examples:
 fix: resolve KB search failing with special characters
 fix: correct ticket status update API endpoint
+fix: handle race condition in ticket updates
 ```
 
-**Features:**
+**Features/Enhancements:**
 ```
 feat: [clear description of feature added]
 
-Example:
+Examples:
 feat: add AI-powered ticket summary generation
 feat: implement advanced ticket filtering
+feat: add global error boundary for better UX
+```
+
+**Improvements:**
+```
+improvement: [description of improvement]
+
+Examples:
+improvement: optimize database queries for ticket listing
+improvement: add skeleton loaders for better perceived performance
+improvement: implement caching strategy for articles
 ```
 
 **Other Types:**
 ```
 docs: update API documentation for ticket endpoints
 style: format code according to style guide
-refactor: restructure comment service for better maintainability
+refactor: restructure comment service for maintainability
 test: add unit tests for ticket creation
+perf: improve query performance with indexes
 ```
+
+### Commit Best Practices
+
+✅ **Good Commits:**
+- Clear, descriptive message
+- One logical change per commit
+- Include "why" in commit body if needed
+- Reference issue/task numbers
+
+❌ **Avoid:**
+- "fixed stuff", "updates", "changes"
+- Mixing multiple unrelated changes
+- Huge commits with many files
 
 ---
 
@@ -1601,8 +1865,65 @@ RevTickets/
 
 ---
 
-**Document Version:** 1.0  
-**Last Updated:** Day 1 of Project  
+---
+
+## 📊 Quick Reference: Task Allocation Matrix
+
+### **Level 1 Task Ownership (Days 2-3)**
+
+| Member | Branch | Bugs | Enhancements | Files (Primary) | Conflicts? |
+|--------|--------|------|--------------|-----------------|------------|
+| **Member 1** | `bug-l1-auth-token-member1` | Auth token expiration | Ticket assignment (backend) | `security.py`, `auth.py`, `ticket_service.py` | ⚠️ ticket_service (do first) |
+| **Member 2** | `bug-l1-ui-components-member2` | Status UI, Category dropdown | User dashboard | `TicketStatusDropdown.tsx`, `CategoryDropdown.tsx`, `dashboard/` | ✅ None |
+| **Member 3** | `bug-l1-comments-ai-member3` | Comment posting failures | AI summary, Comment edit/delete | `comments.py`, `comment_service.py`, `ai_service.py`, `langchain_app/` | ✅ None |
+| **Member 4** | `bug-l1-kb-search-member4` | KB search failures | KB title search, Comment frontend | `ArticleSearch.tsx`, `article_service.py`, `CommentEditor.tsx` | ✅ None |
+| **Member 5** | `enhancement-l1-filtering-member5` | - | Ticket filtering | `TicketFilters.tsx`, `ticket_service.py` | ⚠️ ticket_service (do after M1) |
+
+**Merge Order:** Member 2 → Member 4 → Member 3 → Member 1 → Member 5
+
+---
+
+### **Level 2 Task Ownership (Days 4-5)**
+
+| Member | Branch | Bugs | Improvements | Files (Primary) | Conflicts? |
+|--------|--------|------|--------------|-----------------|------------|
+| **Member 1** | `bug-l2-race-condition-member1` | Race conditions | State management | `ticket_service.py`, `TicketContext.tsx` | ⚠️ ticket_service (do before M3) |
+| **Member 2** | `improvement-l2-error-ui-member2` | - | Error handling, Loading states | `ErrorBoundary.tsx`, `Toast.tsx`, `SkeletonLoader.tsx` (all new) | ✅ None |
+| **Member 3** | `bug-l2-performance-member3` | Performance bottlenecks | DB query optimization | `ticket_service.py`, `ticket.py`, service files | ⚠️ After Member 1 |
+| **Member 4** | `bug-l2-caching-search-member4` | Caching mismatches | Advanced search | `cacheManager.ts` (new), `AdvancedSearch.tsx`, `article_service.py` | ✅ None |
+| **Member 5** | `improvement-l2-ai-features-member5` | - | Advanced AI features | `category_recommendation.py` (new), `smart_reply.py` (new), `ai_service.py` | ✅ None |
+
+**Merge Order:** Member 2 → Member 4 → Member 1 → Member 3 → Member 5 (anytime)
+
+---
+
+## 🎯 Success Metrics
+
+### **Level 1 Completion Criteria:**
+- ✅ All 5 bugs fixed (auth, UI, comments, KB search, status)
+- ✅ All 7 enhancements implemented (AI summary, KB search, filtering, dashboard, comment system, assignment)
+- ✅ Zero critical bugs in integration testing
+- ✅ All features validated against user workflows
+- ✅ Compared with `level-1-complete` reference branch
+
+### **Level 2 Completion Criteria:**
+- ✅ All 3 complex bugs fixed (race conditions, caching, performance)
+- ✅ All 6 improvements implemented (error handling, loading states, state management, DB optimization, search, AI features)
+- ✅ Performance improvement measurable (50%+ faster ticket listing)
+- ✅ AI assistance documented and effective
+- ✅ Compared with `level-2-complete` reference branch
+
+### **Final Delivery Criteria (Day 6):**
+- ✅ Fully integrated system (L1 + L2)
+- ✅ All tests passing
+- ✅ Complete documentation
+- ✅ Professional presentation ready
+- ✅ Merged to `main` branch
+
+---
+
+**Document Version:** 2.0 (Updated for Independent Work Strategy)  
+**Last Updated:** Project Planning Phase  
 **Maintained By:** Team Lead (Member 1)
 
 ---
