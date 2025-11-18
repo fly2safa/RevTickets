@@ -467,23 +467,24 @@ Each member owns specific tasks with dedicated files to avoid merge conflicts:
 #### End of Day 3: Validation (1-2 hours)
 
 **All Team Members:**
-- [ ] Pull latest `dev` branch
+- [ ] Pull latest `feature-l1-changes` branch
 - [ ] Run full system: `docker-compose up --build`
 - [ ] Integration testing of all Level 1 features together
 - [ ] Test user journeys: Regular user + Agent workflows
 - [ ] Document any critical bugs found
 
 **Team Lead:**
-- [ ] Tag the dev branch: `git tag level-1-complete`
-- [ ] Compare with reference branch: `Revature/RevTickets level-1-complete`
-- [ ] Create comparison document (what matches, what differs)
+- [ ] Tag the branch: `git tag level-1-complete`
+- [ ] Push tag: `git push myteam level-1-complete`
+- [ ] Compare with reference: `git fetch revature level-1-complete`
+- [ ] Create comparison document (what matches, what differs, why)
 
 **Day 3 Deliverables:**
-- ✅ ALL Level 1 bugs fixed and merged to `dev`
-- ✅ ALL Level 1 enhancements completed and merged to `dev`
+- ✅ ALL Level 1 bugs fixed and merged to `feature-l1-changes`
+- ✅ ALL Level 1 enhancements completed and merged to `feature-l1-changes`
 - ✅ System works end-to-end for Level 1 scope
-- ✅ `level-1-complete` tag created
-- ✅ Validation against reference branch done
+- ✅ `level-1-complete` tag created and pushed
+- ✅ Validation against Revature's `level-1-complete` reference done
 - ✅ Ready to start Level 2 on Day 4
 
 ---
@@ -494,13 +495,15 @@ Each member owns specific tasks with dedicated files to avoid merge conflicts:
 
 ### **Day 4: Level 2 Advanced Bugs & Improvements** (L2 Development Day 1)
 
-**Base Branch:** `dev` (contains all Level 1 work)  
+**Base Branch:** `feature-l1-changes` (contains all Level 1 work)  
+**Integration Branch:** `feature-l2-changes` (created by Team Lead)  
 **Approach:** Leverage Cursor IDE AI features (Composer, Chat, Inline suggestions)  
 **Branch Convention:** `bug-l2-[name]-[member-name]` or `improvement-l2-[name]-[member-name]`
 
 #### Morning Standup & L2 Planning (30 mins)
 - [ ] Celebrate Level 1 completion!
-- [ ] All members pull latest `dev` branch
+- [ ] Team Lead creates `feature-l2-changes` branch from `feature-l1-changes`
+- [ ] All members pull latest `feature-l1-changes` branch
 - [ ] Review Level 2 requirements documentation
 - [ ] Confirm Level 2 task assignments (below)
 - [ ] Discuss AI assistance strategies in Cursor IDE
@@ -674,11 +677,11 @@ Each member owns specific L2 tasks with minimal file overlap:
 
 ### **🔄 Merge Sequence (Day 4-5):**
 
-1. **Member 2** → `dev` (Error handling, UI loading - no dependencies)
-2. **Member 4** → `dev` (Caching, search - independent)
-3. **Member 1** → `dev` (Race conditions - ticket_service changes)
-4. **Member 3** → `dev` (Performance optimization - after Member 1)
-5. **Member 5** → `dev` (AI features - independent, anytime)
+1. **Member 2** → `feature-l2-changes` (Error handling, UI loading - no dependencies)
+2. **Member 4** → `feature-l2-changes` (Caching, search - independent)
+3. **Member 1** → `feature-l2-changes` (Race conditions - ticket_service changes)
+4. **Member 3** → `feature-l2-changes` (Performance optimization - after Member 1)
+5. **Member 5** → `feature-l2-changes` (AI features - independent, anytime)
 
 ---
 
@@ -730,7 +733,7 @@ Each member owns specific L2 tasks with minimal file overlap:
 **All Team Members Together:**
 
 **Integration Testing:**
-- [ ] Pull latest `dev` branch
+- [ ] Pull latest `feature-l2-changes` branch
 - [ ] Run full system: `docker-compose up --build`
 - [ ] Test ALL features (L1 + L2) together
 
@@ -750,11 +753,15 @@ Each member owns specific L2 tasks with minimal file overlap:
 - [ ] Cross-browser check (Chrome, Firefox, Edge)
 
 **Team Lead: Validation & Tagging**
-- [ ] Tag the dev branch: `git tag level-2-complete`
-- [ ] Push tag: `git push myteam level-2-complete`
-- [ ] Compare with reference: `Revature/RevTickets level-2-complete`
+- [ ] Tag the branch: `git tag level-2-complete`
+- [ ] Push branch and tag: 
+  ```bash
+  git push myteam feature-l2-changes
+  git push myteam level-2-complete
+  ```
+- [ ] Compare with reference: `git fetch revature level-2-complete`
 - [ ] Document comparison:
-  - What matches the reference?
+  - What matches Revature's `level-2-complete` reference?
   - What differs and why?
   - Any features we added beyond reference?
   - Any features we didn't implement?
@@ -795,12 +802,12 @@ Each member owns specific L2 tasks with minimal file overlap:
 #### Morning Session (3-4 hours): Final Integration & Critical Fixes
 
 **Final Integration:**
-- [ ] Merge all Level 1 branches to integration branch
-- [ ] Merge all Level 2 branches to integration branch
-- [ ] Resolve any merge conflicts carefully
+- [ ] Verify all L2 work is merged to `feature-l2-changes`
+- [ ] Resolve any remaining merge conflicts carefully
 - [ ] Full regression testing (ALL features L1 + L2)
 - [ ] Verify Docker deployment works: `docker-compose up --build`
 - [ ] Test complete system in Docker environment
+- [ ] Merge `feature-l2-changes` to `main` for final delivery
 
 **Critical Bug Fixes (If Any):**
 - [ ] Fix any P0/P1 bugs found yesterday
@@ -927,19 +934,26 @@ Each member owns specific L2 tasks with minimal file overlap:
 
 ## 🌳 Git Workflow & Branching Strategy
 
-### **Recommended Branching Structure**
+### **Spec-Compliant Branching Structure**
 
-To maximize parallel work and minimize merge conflicts:
+To maximize parallel work and minimize merge conflicts while following spec requirements:
 
 ```
-base-version (starting point - from source repo)
+base-version (starting point - from Revature/RevTickets)
     ↓
-dev (team integration branch)
-    ↓
-├── bug-l1-[feature]-[member-name]     (individual work - L1)
+├── bug-l1-[feature]-[member-name]         (Level 1 - individual work)
 ├── enhancement-l1-[feature]-[member-name]
-├── bug-l2-[feature]-[member-name]     (individual work - L2)
-└── improvement-l2-[feature]-[member-name]
+    ↓
+feature-l1-changes (Level 1 team integration)
+    ↓
+level-1-complete (tag for validation)
+    ↓
+├── bug-l2-[feature]-[member-name]         (Level 2 - individual work)
+├── improvement-l2-[feature]-[member-name]
+    ↓
+feature-l2-changes (Level 2 team integration)
+    ↓
+level-2-complete (tag for validation)
     ↓
 main (final delivery after Day 6)
 ```
@@ -947,9 +961,9 @@ main (final delivery after Day 6)
 ### **Key Principles:**
 
 1. **Independent Work:** Each member owns specific bugs/enhancements with minimal file overlap
-2. **One Integration Branch:** All work merges to `dev` for continuous integration
+2. **Integration Branches:** `feature-l1-changes` for L1, `feature-l2-changes` for L2
 3. **Sequential Merging:** Merge in order to avoid the one potential conflict area
-4. **Validation Checkpoints:** Tag `dev` at end of L1 and L2 for comparison with reference branches
+4. **Validation Checkpoints:** Tag and compare with Revature's `level-1-complete` and `level-2-complete` reference branches
 
 ### **Workflow Steps:**
 
@@ -963,9 +977,9 @@ git checkout base-version
 # Add your team repo as remote
 git remote add myteam https://github.com/fly2safa/RevTickets.git
 
-# Create and push dev branch
-git checkout -b dev
-git push myteam dev
+# Team Lead creates L1 integration branch
+git checkout -b feature-l1-changes
+git push myteam feature-l1-changes
 ```
 
 #### **Day 2-3: Level 1 Development (Parallel Work)**
@@ -982,45 +996,80 @@ git commit -m "fix: [description]"
 # Push to team repo
 git push myteam bug-l1-[your-task]-[your-name]
 
-# Create Pull Request to dev branch
+# Create Pull Request to feature-l1-changes branch
 # Team Lead reviews and merges
 ```
 
-#### **End of Day 3: Level 1 Integration**
+#### **End of Day 3: Level 1 Integration & Validation**
 ```bash
-# Team Lead: Merge all L1 PRs to dev in sequence
-# Tag for validation
+# Team Lead: Merge all L1 PRs to feature-l1-changes in sequence
+git checkout feature-l1-changes
+
+# Merge in order (to minimize conflicts)
+git merge bug-l1-ui-components-member2
+git merge bug-l1-kb-search-member4
+git merge bug-l1-comments-ai-member3
+git merge bug-l1-auth-token-member1
+git merge enhancement-l1-filtering-member5
+
+# Tag as level-1-complete
 git tag level-1-complete
+git push myteam feature-l1-changes
 git push myteam level-1-complete
 
-# Compare with reference: Revature/RevTickets level-1-complete branch
+# Compare with reference
+git remote add revature https://github.com/Revature/RevTickets.git
+git fetch revature level-1-complete
+# Review differences between your level-1-complete and revature/level-1-complete
 ```
 
 #### **Day 4-5: Level 2 Development (Parallel Work)**
 ```bash
-# Each member branches from dev (which has all L1 work)
-git checkout dev
-git pull myteam dev
+# All members start from completed Level 1
+git checkout feature-l1-changes
+git pull myteam feature-l1-changes
+
+# Team Lead creates L2 integration branch
+git checkout -b feature-l2-changes
+git push myteam feature-l2-changes
+
+# Each member creates L2 branch from L1 work
+git checkout feature-l1-changes
 git checkout -b bug-l2-[your-task]-[your-name]
 
-# Work independently, commit, push, create PR to dev
+# Work independently, commit, push
+git push myteam bug-l2-[your-task]-[your-name]
+
+# Create Pull Request to feature-l2-changes
 ```
 
-#### **End of Day 5: Level 2 Integration**
+#### **End of Day 5: Level 2 Integration & Validation**
 ```bash
-# Team Lead: Merge all L2 PRs to dev
-# Tag for validation  
+# Team Lead: Merge all L2 PRs to feature-l2-changes in sequence
+git checkout feature-l2-changes
+
+# Merge in order
+git merge improvement-l2-error-ui-member2
+git merge bug-l2-caching-search-member4
+git merge bug-l2-race-condition-member1
+git merge bug-l2-performance-member3
+git merge improvement-l2-ai-features-member5
+
+# Tag as level-2-complete
 git tag level-2-complete
+git push myteam feature-l2-changes
 git push myteam level-2-complete
 
-# Compare with reference: Revature/RevTickets level-2-complete branch
+# Compare with reference
+git fetch revature level-2-complete
+# Review differences between your level-2-complete and revature/level-2-complete
 ```
 
 #### **Day 6: Final Delivery**
 ```bash
 # After all testing and documentation
 git checkout main
-git merge dev
+git merge feature-l2-changes
 git push myteam main
 ```
 
@@ -1937,25 +1986,35 @@ docker-compose up --build
 # Stop project
 docker-compose down
 
-# Create branch
-git checkout -b bug-l1-your-feature-initials
+# Create L1 feature branch
+git checkout base-version
+git checkout -b bug-l1-your-feature-yourname
+
+# Create L2 feature branch
+git checkout feature-l1-changes
+git checkout -b bug-l2-your-feature-yourname
 
 # Check status
 git status
 
 # Commit changes
-git add [files]
+git add [specific-files]
 git commit -m "fix: description"
 
 # Push changes
-git push origin your-branch-name
+git push myteam your-branch-name
 
-# Pull latest
-git pull origin base-version
+# Pull latest integration branch
+git pull myteam feature-l1-changes  # for L1 work
+git pull myteam feature-l2-changes  # for L2 work
 
 # View logs
 docker-compose logs -f backend
 docker-compose logs -f frontend
+
+# Compare with reference branches
+git fetch revature level-1-complete
+git fetch revature level-2-complete
 ```
 
 ---
